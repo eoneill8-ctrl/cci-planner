@@ -28,7 +28,8 @@ import {
   ExternalLink,
   Printer,
 } from 'lucide-react';
-
+<script data-goatcounter="https://eoneill8.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 const GENERAL_ELECTIVE_EXPLORER_URL =
   'https://script.google.com/a/macros/charlotte.edu/s/AKfycbxxBDXB-5afdyRagkW_sikdg0bLQaYfuX3-Yh601psSR7zIw2YGAiJnQin_g4jRgHwx/exec';
 
