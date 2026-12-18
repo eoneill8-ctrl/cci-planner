@@ -28,8 +28,7 @@ import {
   ExternalLink,
   Printer,
 } from 'lucide-react';
-<script data-goatcounter="https://eoneill8.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+
 const GENERAL_ELECTIVE_EXPLORER_URL =
   'https://script.google.com/a/macros/charlotte.edu/s/AKfycbxxBDXB-5afdyRagkW_sikdg0bLQaYfuX3-Yh601psSR7zIw2YGAiJnQin_g4jRgHwx/exec';
 
@@ -544,13 +543,24 @@ const ELECTIVE_RECOMMENDATIONS = {
     { code: 'SPOA 2130', title: 'Sports Analytics Elective (SPOA 2130)', credits: 3, prereq: 'Prerequisite(s): STAT 1220, STAT 1221, or STAT 1222', reqCodes: ['STAT 1220/1221/1222'] },
     { code: 'SPOA 4210', title: 'Sports Analytics Elective (SPOA 4210)', credits: 3, prereq: 'Prerequisite(s): ITSC 3160', reqCodes: ['ITSC 3160'] },
   ],
+  aiRoboticsReq: [
+    { code: 'ITCS 3153', title: 'Intro to Artificial Intelligence', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 3156', title: 'Introduction to Machine Learning', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+  ],
   aiRobotics: [
-    { code: 'ITCS 3156', title: 'Intro to Machine Learning', credits: 3, prereq: 'ITSC 2214 & MATH 2164 & STAT 2122', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 4150', title: 'Mobile Robotics', credits: 3, prereq: 'ITSC 2214 & MATH 2164', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 4151', title: 'Intelligent Robotics', credits: 3, prereq: 'ITSC 2214 & MATH 2164', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 4152', title: 'Intro to Computer Vision', credits: 3, prereq: 'ITSC 2214 & MATH 2164', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 4101', title: 'Intro to Natural Language Processing', credits: 3, prereq: 'ITCS 3156 (C or better)', reqCodes: ['ITCS 3156'] },
-    { code: 'ITCS 4230', title: 'Intro to Game Design & Development', credits: 3, prereq: 'ITSC 2214 (C or above)', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 3153', title: 'Intro to Artificial Intelligence', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 3156', title: 'Introduction to Machine Learning', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 3120', title: 'Introduction to Interactive Computer Graphics', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4101', title: 'Introduction to Natural Language Processing', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4114', title: 'Real World Algorithms', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4123', title: 'Visualization and Visual Communication', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4124', title: 'Advanced 3D Computer Graphics', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4150', title: 'Mobile Robotics', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4151', title: 'Intelligent Robotics', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4152', title: 'Introduction to Computer Vision', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4230', title: 'Introduction to Game Design and Development', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4231', title: 'Advanced Game Design and Development', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 4236', title: 'Artificial Intelligence for Computer Games', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
   ],
   cybersecurity: [
     { code: 'ITIS 3200', title: 'Intro to Info Security & Privacy', credits: 3, prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
@@ -563,7 +573,7 @@ const ELECTIVE_RECOMMENDATIONS = {
   dataScience: [
     { code: 'ITCS 3162', title: 'Intro to Data Mining', credits: 3, prereq: 'ITSC 2214 & STAT 2122', reqCodes: ['ITSC 2214'] },
     { code: 'ITCS 4122', title: 'Visual Analytics', credits: 3, prereq: 'ITSC 2214 & STAT 2122', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 3156', title: 'Intro to Machine Learning', credits: 3, prereq: 'ITSC 2214 & MATH 2164 & STAT 2122', reqCodes: ['ITSC 2214'] },
+    { code: 'ITCS 3156', title: 'Intro to Machine Learning', credits: 3, prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
     { code: 'ITCS 4101', title: 'Intro to Natural Language Processing', credits: 3, prereq: 'ITCS 3156', reqCodes: ['ITCS 3156'] },
     { code: 'DTSC 3601', title: 'Predictive Analytics', credits: 3, prereq: 'DTSC 2301 & STAT 2223', reqCodes: ['DTSC 2301'] },
     { code: 'ITCS 3160', title: 'Database Design & Implementation', credits: 3, prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
@@ -605,11 +615,12 @@ const ELECTIVE_RECOMMENDATIONS = {
     { code: 'ITIS 4166', title: 'Network-Based Application Development', credits: 3, prereq: 'ITSC 3155', reqCodes: ['ITSC 3155'] },
   ],
   bioinformatics: [
-    { code: 'BINF 3101', title: 'Sequence Analysis', credits: 3, prereq: 'BINF 2111 & BIOL 2120', reqCodes: ['BINF 2111'] },
     { code: 'BINF 3121', title: 'Statistics for Bioinformatics', credits: 3, prereq: 'STAT 2122', reqCodes: ['STAT 2122'] },
-    { code: 'BINF 4111', title: 'Structural Bioinformatics', credits: 3, prereq: 'BINF 3101 & CHEM 2131', reqCodes: ['BINF 3101'] },
-    { code: 'BINF 4171', title: 'Bioinformatics Programming', credits: 3, prereq: 'ITSC 2214 & BINF 2111', reqCodes: ['ITSC 2214'] },
-    { code: 'ITCS 3162', title: 'Intro to Data Mining', credits: 3, prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'BINF 4211', title: 'Applied Data Mining for Bioinformatics', credits: 3, prereq: 'ITSC 2214 & BINF 2111', reqCodes: ['ITSC 2214', 'BINF 2111'] },
+    { code: 'BINF 4191', title: 'Biotechnology and the Law', credits: 3, prereq: 'ITSC 2214 & BINF 2111', reqCodes: ['ITSC 2214', 'BINF 2111'] },
+    { code: 'BINF 4171', title: 'Business of Biotechnology', credits: 3, prereq: 'ITSC 2214 & BINF 2111', reqCodes: ['ITSC 2214', 'BINF 2111'] },
+    { code: 'BINF 3131', title: 'Bioinformatics Algorithms', credits: 4, prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
+    { code: 'BINF 3201', title: 'Genomic Methods', credits: 4, prereq: 'BIOL 1110 & BIOL 1110L or BIOL 2120 & BINF 1101', reqCodes: ['BIOL 1110', 'BIOL 1110L'] },
   ],
   preMedBioinformatics: [
     { code: 'BIOL 2130', title: 'General Biology II', credits: 3, prereq: 'BIOL 2120', reqCodes: ['BIOL 2120'] },
@@ -710,7 +721,7 @@ const makeCSBSPlan = ({
         { id: `${id}-501`, code: 'ITSC 3155', title: 'Software Engineering', credits: 3, prereq: 'ITSC 2214 (C or above)', reqCodes: ['ITSC 2214'], completed: false },
         { id: `${id}-502`, code: 'ITSC 3146', title: 'Intro to Operating Systems & Networking', credits: 3, prereq: 'ITSC 2214 & ITSC 2181', reqCodes: ['ITSC 2214', 'ITSC 2181'], completed: false },
         { id: `${id}-503`, code: 'STAT 2122', title: 'Intro to Probability & Statistics', credits: 3, prereq: 'MATH 1242 (C or above)', reqCodes: ['MATH 1242'], completed: false },
-        { id: `${id}-504`, code: concCourses[0].code, title: concCourses[0].title, credits: 3, prereq: concCourses[0].prereq, reqCodes: concCourses[0].reqCodes, isElectiveSlot: concCourses[0].isSlot ? electiveKey : undefined, completed: false },
+        { id: `${id}-504`, code: concCourses[0].code, title: concCourses[0].title, credits: 3, prereq: concCourses[0].prereq, reqCodes: concCourses[0].reqCodes, isElectiveSlot: concCourses[0].isSlot ? (concCourses[0].electiveKey || electiveKey) : undefined, completed: false },
         { id: `${id}-505`, code: 'ELECTIVE', title: 'Elective Outside the Discipline', credits: 3, prereq: '', reqCodes: [], completed: false },
       ],
     },
@@ -718,8 +729,8 @@ const makeCSBSPlan = ({
       id: 'sem-6', title: 'Semester Six', activities: STANDARD_CAREER_ACTIVITIES['sem-6'],
       courses: [
         { id: `${id}-601`, code: 'ITSC 3688', title: 'Computers & Their Impact on Society', credits: 3, prereq: 'ITSC 2214 & CTCM 2530', reqCodes: ['ITSC 2214', 'CTCM 2530'], completed: false },
-        { id: `${id}-602`, code: concCourses[1].code, title: concCourses[1].title, credits: 3, prereq: concCourses[1].prereq, reqCodes: concCourses[1].reqCodes, isElectiveSlot: concCourses[1].isSlot ? electiveKey : undefined, completed: false },
-        { id: `${id}-603`, code: concCourses[2].code, title: concCourses[2].title, credits: 3, prereq: concCourses[2].prereq, reqCodes: concCourses[2].reqCodes, isElectiveSlot: concCourses[2].isSlot ? electiveKey : undefined, completed: false },
+        { id: `${id}-602`, code: concCourses[1].code, title: concCourses[1].title, credits: 3, prereq: concCourses[1].prereq, reqCodes: concCourses[1].reqCodes, isElectiveSlot: concCourses[1].isSlot ? (concCourses[1].electiveKey || electiveKey) : undefined, completed: false },
+        { id: `${id}-603`, code: concCourses[2].code, title: concCourses[2].title, credits: 3, prereq: concCourses[2].prereq, reqCodes: concCourses[2].reqCodes, isElectiveSlot: concCourses[2].isSlot ? (concCourses[2].electiveKey || electiveKey) : undefined, completed: false },
         { id: `${id}-604`, code: 'ELECTIVE', title: 'Elective Outside the Discipline', credits: 3, prereq: '', reqCodes: [], completed: false },
         { id: `${id}-605`, code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
       ],
@@ -727,8 +738,8 @@ const makeCSBSPlan = ({
     {
       id: 'sem-7', title: 'Semester Seven', activities: STANDARD_CAREER_ACTIVITIES['sem-7'],
       courses: [
-        { id: `${id}-701`, code: concCourses[3].code, title: concCourses[3].title, credits: 3, prereq: concCourses[3].prereq, reqCodes: concCourses[3].reqCodes, isElectiveSlot: concCourses[3].isSlot ? electiveKey : undefined, completed: false },
-        { id: `${id}-702`, code: concCourses[4].code, title: concCourses[4].title, credits: 3, prereq: concCourses[4].prereq, reqCodes: concCourses[4].reqCodes, isElectiveSlot: concCourses[4].isSlot ? electiveKey : undefined, completed: false },
+        { id: `${id}-701`, code: concCourses[3].code, title: concCourses[3].title, credits: 3, prereq: concCourses[3].prereq, reqCodes: concCourses[3].reqCodes, isElectiveSlot: concCourses[3].isSlot ? (concCourses[3].electiveKey || electiveKey) : undefined, completed: false },
+        { id: `${id}-702`, code: concCourses[4].code, title: concCourses[4].title, credits: 3, prereq: concCourses[4].prereq, reqCodes: concCourses[4].reqCodes, isElectiveSlot: concCourses[4].isSlot ? (concCourses[4].electiveKey || electiveKey) : undefined, completed: false },
         { id: `${id}-703`, code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
         { id: `${id}-704`, code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
         { id: `${id}-705`, code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
@@ -847,11 +858,42 @@ const DEGREE_PLANS = {
     concLabel: 'AI, Robotics & Gaming',
     electiveKey: 'aiRobotics',
     concCourses: [
-      { code: 'ITCS 3156', title: 'Intro to Machine Learning', prereq: 'ITSC 2214, MATH 2164, STAT 2122', reqCodes: ['ITSC 2214', 'MATH 2164', 'STAT 2122'] },
-      { code: 'CONC ELEC', title: 'AI, Robotics, and Gaming Elective', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'], isSlot: true },
-      { code: 'CONC ELEC', title: 'AI, Robotics, and Gaming Elective', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'], isSlot: true },
-      { code: 'CONC ELEC', title: 'AI, Robotics, and Gaming Elective (4000+)', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'], isSlot: true },
-      { code: 'CONC ELEC', title: 'AI, Robotics, and Gaming Elective (4000+)', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'], isSlot: true },
+      {
+        code: 'CONC REQ',
+        title: 'Required Concentration Course (ITCS 3153 or ITCS 3156)',
+        prereq: 'ITSC 2214',
+        reqCodes: ['ITSC 2214'],
+        isSlot: true,
+        electiveKey: 'aiRoboticsReq',
+      },
+      {
+        code: 'CONC ELEC',
+        title: 'AI, Robotics, and Gaming Elective',
+        prereq: 'ITSC 2214',
+        reqCodes: ['ITSC 2214'],
+        isSlot: true,
+      },
+      {
+        code: 'CONC ELEC',
+        title: 'AI, Robotics, and Gaming Elective',
+        prereq: 'ITSC 2214',
+        reqCodes: ['ITSC 2214'],
+        isSlot: true,
+      },
+      {
+        code: 'CONC ELEC',
+        title: 'AI, Robotics, and Gaming Elective (4000+)',
+        prereq: 'ITSC 2214',
+        reqCodes: ['ITSC 2214'],
+        isSlot: true,
+      },
+      {
+        code: 'CONC ELEC',
+        title: 'AI, Robotics, and Gaming Elective (4000+)',
+        prereq: 'ITSC 2214',
+        reqCodes: ['ITSC 2214'],
+        isSlot: true,
+      },
     ],
   }),
 
@@ -1429,8 +1471,8 @@ const DEGREE_PLANS = {
       {
         id: 'sem-5', title: 'Semester Five', activities: STANDARD_CAREER_ACTIVITIES['sem-5'],
         courses: [
-          { id: 'ds-501', code: 'DTSC 3601', title: 'Predictive Analytics A (Fall Only)', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3602', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3602'], completed: false },
-          { id: 'ds-502', code: 'DTSC 3602', title: 'Predictive Analytics B (Fall Only)', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3601', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3601'], completed: false },
+          { id: 'ds-501', code: 'DTSC 3601', title: 'Predictive Analytics A', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3602', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3602'], completed: false },
+          { id: 'ds-502', code: 'DTSC 3602', title: 'Predictive Analytics B', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3601', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3601'], completed: false },
           { id: 'ds-503', code: 'GEN ED', title: 'Science with lab (General Education)', credits: 4, prereq: '', reqCodes: [], completed: false },
           { id: 'ds-504', code: 'CTCM 2530', title: 'Critical Thinking and Communication', credits: 3, prereq: 'WRDS 1103/1104', reqCodes: ['WRDS 1103/1104'], completed: false },
           { id: 'ds-505', code: 'ELECTIVE', title: 'Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
@@ -1519,8 +1561,8 @@ const DEGREE_PLANS = {
       {
         id: 'sem-5', title: 'Semester Five', activities: SA_CAREER_ACTIVITIES['sem-5'],
         courses: [
-          { id: 'sa-501', code: 'DTSC 3601', title: 'Predictive Analytics A (Fall Only)', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3602', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3602'], completed: false },
-          { id: 'sa-502', code: 'DTSC 3602', title: 'Predictive Analytics B (Fall Only)', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3601', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3601'], completed: false },
+          { id: 'sa-501', code: 'DTSC 3601', title: 'Predictive Analytics A', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3602', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3602'], completed: false },
+          { id: 'sa-502', code: 'DTSC 3602', title: 'Predictive Analytics B', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3601', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3601'], completed: false },
           { id: 'sa-503', code: 'SPOA ELEC', title: 'SPOA Elective Course', credits: 3, prereq: 'DTSC 2110 or SPOA 2130', reqCodes: [], isElectiveSlot: 'spoaElectives', completed: false },
           { id: 'sa-504', code: 'ITSC 3160', title: 'Database Design and Implementation', credits: 3, prereq: 'ITSC 1213', reqCodes: ['ITSC 1213'], completed: false },
           { id: 'sa-505', code: 'GEN ED', title: 'Theme Course (General Education)', credits: 3, prereq: '', reqCodes: [], completed: false },
@@ -3021,7 +3063,7 @@ export default function App() {
                                         setElectivePickerSlot({
                                           semId: sem.id,
                                           courseId: course.id,
-                                          slotKey: course.isElectiveSlot,
+                                          slotKey: course.isElectiveKey || course.isElectiveSlot,
                                         });
                                       }}
                                       className="no-print inline-flex items-center gap-0.5 font-semibold text-indigo-800 hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-600 rounded"
@@ -3742,7 +3784,7 @@ export default function App() {
             </p>
 
             <div className="space-y-2 overflow-y-auto pr-1">
-              {(ELECTIVE_RECOMMENDATIONS[electivePickerSlot.slotKey] || []).map((rec) => (
+            {(ELECTIVE_RECOMMENDATIONS[electivePickerSlot.electiveKey || electivePickerSlot.slotKey] || []).map((rec) => (
                 <button
                   key={rec.code}
                   type="button"
