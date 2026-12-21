@@ -2621,6 +2621,73 @@ function decodeStateFromHash(hashStr) {
     return null;
   }
 }
+const mergeProgressWithLatestPlan = (latestPlan, savedPlan) => {
+  if (!savedPlan || !savedPlan.semesters) return latestPlan;
+
+  // 1. Collect all completed course IDs from the saved/uploaded plan
+  const completedCourseIds = new Set();
+  const savedCoursesById = new Map();
+
+  savedPlan.semesters.forEach((sem) => {
+    (sem.courses || []).forEach((course) => {
+      if (course.id) {
+        if (course.completed) completedCourseIds.add(course.id);
+        savedCoursesById.set(course.id, course);
+      }
+    });
+  });
+
+  // 2. Collect completed activity texts (works for both old & new activity formats)
+  const completedActivityTexts = new Set();
+  savedPlan.semesters.forEach((sem) => {
+    (sem.activities || []).forEach((act) => {
+      if (act && act.completed && act.text) {
+        completedActivityTexts.add(act.text.trim());
+      }
+    });
+  });
+
+  // 3. Rebuild semesters using the LATEST template + student's progress
+  const mergedSemesters = latestPlan.semesters.map((sem) => {
+    const savedSem = savedPlan.semesters.find((s) => s.id === sem.id);
+
+    // Keep latest course metadata (no stale isElectiveSlot), restore completed status
+    const mergedCourses = sem.courses.map((course) => ({
+      ...course,
+      completed: completedCourseIds.has(course.id),
+    }));
+
+    // Keep any custom courses the student manually added to that semester
+    if (savedSem && savedSem.courses) {
+      const templateIds = new Set(sem.courses.map((c) => c.id));
+      savedSem.courses.forEach((sc) => {
+        if (sc.id && !templateIds.has(sc.id)) {
+          mergedCourses.push(sc);
+        }
+      });
+    }
+
+    // Keep latest activities (with new url & linkLabel), restore completed status
+    const mergedActivities = (sem.activities || []).map((act) => {
+      if (typeof act === 'string') return act;
+      return {
+        ...act,
+        completed: completedActivityTexts.has((act.text || '').trim()),
+      };
+    });
+
+    return {
+      ...sem,
+      courses: mergedCourses,
+      activities: mergedActivities,
+    };
+  });
+
+  return {
+    ...latestPlan,
+    semesters: mergedSemesters,
+  };
+};
 
 export default function App() {
   const [selectedMajor, setSelectedMajor] = useState('ai-bs');
@@ -3214,24 +3281,30 @@ export default function App() {
     reader.onload = (evt) => {
       try {
         const parsed = JSON.parse(evt.target.result);
-        if (parsed.plans) setPlans(parsed.plans);
-        if (parsed.selectedMajor && DEGREE_PLANS[parsed.selectedMajor])
+        if (parsed.plans) {
+          const mergedPlans = { ...DEGREE_PLANS };
+          Object.keys(parsed.plans).forEach((majorKey) => {
+            if (DEGREE_PLANS[majorKey]) {
+              mergedPlans[majorKey] = mergeProgressWithLatestPlan(
+                DEGREE_PLANS[majorKey],
+                parsed.plans[majorKey]
+              );
+            }
+          });
+          setPlans(mergedPlans);
+        }
+        if (parsed.selectedMajor && DEGREE_PLANS[parsed.selectedMajor]) {
           setSelectedMajor(parsed.selectedMajor);
+        }
         if (parsed.completedActivities) setCompletedActivities(parsed.completedActivities);
         if (parsed.customActivities) setCustomActivities(parsed.customActivities);
-        showToast('Plan loaded from file!');
+        showToast('Plan loaded & updated with latest catalog!');
       } catch {
         alert('Invalid JSON file.');
       }
     };
     reader.readAsText(file);
   };
-
-  const groupedMajors = Object.values(DEGREE_PLANS).reduce((acc, plan) => {
-    if (!acc[plan.group]) acc[plan.group] = [];
-    acc[plan.group].push(plan);
-    return acc;
-  }, {});
 
   // ============================================================================
   // 9. RENDER UI (WCAG 2.0 LEVEL AA COMPLIANT)
