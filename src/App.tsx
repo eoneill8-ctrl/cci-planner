@@ -3305,6 +3305,11 @@ export default function App() {
     };
     reader.readAsText(file);
   };
+  const groupedMajors = Object.values(DEGREE_PLANS).reduce((acc, plan) => {
+    if (!acc[plan.group]) acc[plan.group] = [];
+    acc[plan.group].push(plan);
+    return acc;
+  }, {});
 
   // ============================================================================
   // 9. RENDER UI (WCAG 2.0 LEVEL AA COMPLIANT)
