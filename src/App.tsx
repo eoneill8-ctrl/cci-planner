@@ -842,15 +842,15 @@ const ELECTIVE_RECOMMENDATIONS = {
     { code: 'ITIS 4360', title: 'Human-Centered Artificial Intelligence', credits: 3, prereq: 'ITIS 3130', reqCodes: ['ITIS 3130'] },
   ],
   baBioSubarea1: [
-    { code: 'BINF 4211', title: 'Applied Data Mining for Bioinformatics', credits: 3, prereq: 'BINF 2111 or ITSC 2214', reqCodes: ['BINF 2111'] },
+    { code: 'BINF 4211', title: 'Applied Data Mining for Bioinformatics', credits: 4, prereq: 'BINF 2111', reqCodes: ['BINF 2111'] },
   ],
   baBioSubarea2: [
-    { code: 'BINF 4171', title: 'Business of Biotechnology', credits: 3, prereq: '', reqCodes: [] },
+    { code: 'BINF 4171', title: 'Business of Biotechnology', credits: 3, prereq: 'Junior or Senior standing', reqCodes: [] },
     { code: 'BINF 4191', title: 'Life Sciences and the Law', credits: 3, prereq: 'Junior or Senior standing', reqCodes: [] },
   ],
   baBioSubarea3: [
-    { code: 'BINF 3131', title: 'Bioinformatics Algorithms', credits: 3, prereq: 'BINF 2111 or ITSC 2214', reqCodes: ['BINF 2111'] },
-    { code: 'BINF 3201', title: 'Genomic Methods', credits: 3, prereq: 'BINF 2111 or BINF 3101', reqCodes: ['BINF 2111'] },
+    { code: 'BINF 3131', title: 'Bioinformatics Algorithms', credits: 4, prereq: 'BINF 2111', reqCodes: ['BINF 2111'] },
+    { code: 'BINF 3201', title: 'Genomic Methods', credits: 4, prereq: 'BINF 2111', reqCodes: ['BINF 2111'] },
   ],
   webSeConcElective: [
     // Software Design Courses
@@ -908,9 +908,10 @@ const ELECTIVE_RECOMMENDATIONS = {
     { code: 'ITIS 4271', title: '[AI Security] Secure and Trustworthy Artificial Intelligence', credits: 3, prereq: 'Prerequisite(s): ITCS 3156', reqCodes: ['ITCS 3156'] },
   ],
   spoaElectives: [
-    { code: 'DTSC 2110', title: 'Sports Analytics Elective (DTSC 2110)', credits: 3, prereq: 'Restriction(s): Sophomore, Junior, or Senior standing', reqCodes: [] },
-    { code: 'SPOA 2130', title: 'Sports Analytics Elective (SPOA 2130)', credits: 3, prereq: 'Prerequisite(s): STAT 1220, STAT 1221, or STAT 1222', reqCodes: ['STAT 1220/1221/1222'] },
-    { code: 'SPOA 4210', title: 'Sports Analytics Elective (SPOA 4210)', credits: 3, prereq: 'Prerequisite(s): ITSC 3160', reqCodes: ['ITSC 3160'] },
+    { code: 'SPOA 2110', title: 'Sport Business Analytics', credits: 3, prereq: 'Restriction(s): Sophomore, Junior, or Senior standing', reqCodes: [] },
+    { code: 'SPOA 2130', title: 'Intro to Baseball Analytics', credits: 3, prereq: 'Prerequisite(s): STAT 1220, STAT 1221, or STAT 1222', reqCodes: ['STAT 1220/1221/1222'] },
+    { code: 'SPOA 4001', title: 'Advanced Topics in American Football Analytics', credits: 3, prereq: 'Prerequisite(s): DTSC 3601 & DTSC 3602 & STAT 2223', reqCodes: ['STAT 2223', "DTSC 3602"] },
+    { code: 'SPOA 4210', title: 'Advanced Baseball Analytics', credits: 3, prereq: 'Prerequisite(s): ITSC 3160', reqCodes: ['ITSC 3160'] },
   ],
   aiRoboticsReq: [
     { code: 'ITCS 3153', title: 'Intro to Artificial Intelligence', prereq: 'ITSC 2214', reqCodes: ['ITSC 2214'] },
@@ -1137,7 +1138,7 @@ const DEGREE_PLANS = {
     group: 'Artificial Intelligence, B.S.',
     name: 'Artificial Intelligence, B.S.',
     catalog: '2026–2027 Catalog',
-    targetCredits: 121,
+    targetCredits: 120,
     summerActivities: INITIAL_SUMMER_ACTIVITIES,
     semesters: [
       {
@@ -1207,7 +1208,7 @@ const DEGREE_PLANS = {
           { id: 'ai-701', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
           { id: 'ai-702', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
           { id: 'ai-703', code: 'CLUSTER ELEC', title: 'Cluster Elective', credits: 3, prereq: 'ML, Robotics, Human-AI, System Design, or AI Security', reqCodes: [], isElectiveSlot:'aiClusters', completed: false },
-          { id: 'ai-704', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
+          { id: 'ai-704', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 2, prereq: '', reqCodes: [], completed: false },
           { id: 'ai-705', code: 'ELECTIVE', title: 'Elective Outside the Discipline', credits: 3, prereq: '', reqCodes: [], completed: false },
         ],
       },
@@ -1929,7 +1930,7 @@ const DEGREE_PLANS = {
             { id: 'c-babio-5-2', code: 'BIOL 2130', title: 'General Biology II', credits: 3, prereq: 'BIOL 2120', reqCodes: ['BIOL 2120'], completed: false },
             { id: 'c-babio-5-3', code: 'BINF 3101', title: 'Sequence Analysis', credits: 3, prereq: 'BINF 2111', reqCodes: ['BINF 2111'], completed: false },
             { id: 'c-babio-5-4', code: 'CHEM 1252', title: 'General Chemistry II', credits: 3, prereq: 'CHEM 1251 (C or above)', reqCodes: ['CHEM 1251'], completed: false },
-            { id: 'c-babio-5-5', code: 'CHEM 1252L', title: 'General Chemistry II Lab', credits: 3, prereq: 'Taken with CHEM 1252', reqCodes: [], completed: false },
+            { id: 'c-babio-5-5', code: 'CHEM 1252L', title: 'General Chemistry II Lab', credits: 1, prereq: 'Taken with CHEM 1252', reqCodes: [], completed: false },
             { id: 'c-babio-5-6', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
           ],
         },
@@ -1943,6 +1944,7 @@ const DEGREE_PLANS = {
             { id: 'c-babio-6-3', code: 'BIOL 3111', title: 'Cell Biology', credits: 3, prereq: 'BIOL 2130 & CHEM 1252 & CHEM 1252L', reqCodes: ['BIOL 2130', 'CHEM 1252', 'CHEM 1252L'], completed: false },
             { id: 'c-babio-6-4', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
             { id: 'c-babio-6-5', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
+            { id: 'c-babio-6-6', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
           ],
         },
         {
@@ -1951,7 +1953,7 @@ const DEGREE_PLANS = {
           activities: STANDARD_CAREER_ACTIVITIES['sem-7'],
           courses: [
             { id: 'c-babio-7-1', code: 'BIOL 3166', title: 'Genetics', credits: 3, prereq: 'BIOL 2130 & CHEM 1252 & CHEM 1252L', reqCodes: ['BIOL 2130', 'CHEM 1252', 'CHEM 1252L'], completed: false },
-            { id: 'c-babio-7-2', code: 'SUBAREA 2', title: 'Concentration Course - Subarea 2: Professional Development', credits: 3, prereq: 'Varies by course', reqCodes: [], isElectiveSlot: 'baBioSubarea2', completed: false },
+            { id: 'c-babio-7-2', code: 'SUBAREA 1', title: 'Concentration Course - Subarea 1: Database/Analytics', credits: 4, prereq: '', reqCodes: [], isElectiveSlot: 'baBioSubarea1', completed: false },
             { id: 'c-babio-7-3', code: 'BINF 3121', title: 'Statistics for Bioinformatics', credits: 3, prereq: 'BINF 2111 &MATH 1101 or higher', reqCodes: ['BINF 2111'], completed: false },
             { id: 'c-babio-7-4', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
             { id: 'c-babio-7-5', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
@@ -1964,9 +1966,9 @@ const DEGREE_PLANS = {
           courses: [
             { id: 'c-babio-8-1', code: 'CAPSTONE', title: 'BINF 4650 / 4900 / ITCS 4232 / ITIS 4390 / 4246 / ITSC 4155 / 4681 / 4682 / 4750 / 4850 / 4851 / 4990 / 4991', credits: 3, prereq: 'Senior Standing', reqCodes: [], completed: false },
             { id: 'c-babio-8-2', code: 'SUBAREA 3', title: 'Concentration Course - Subarea 3: Upper-Division Elective', credits: 4, prereq: 'Varies by course', reqCodes: [], isElectiveSlot: 'baBioSubarea3', completed: false },
-            { id: 'c-babio-8-3', code: 'SUBAREA 1', title: 'Concentration Course - Subarea 1: Database/Analytics', credits: 4, prereq: '', reqCodes: [], isElectiveSlot: 'baBioSubarea2', completed: false },
+            { id: 'c-babio-8-3', code: 'SUBAREA 2', title: 'Concentration Course - Subarea 2: Professional Development', credits: 3, prereq: 'Varies by course', reqCodes: [], isElectiveSlot: 'baBioSubarea2', completed: false },
             { id: 'c-babio-8-4', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
-            { id: 'c-babio-8-5', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 3, prereq: '', reqCodes: [], completed: false },
+            { id: 'c-babio-8-5', code: 'ELECTIVE', title: 'Unrestricted Elective', credits: 1, prereq: '', reqCodes: [], completed: false },
           ],
         },
       ],
@@ -2334,7 +2336,7 @@ const DEGREE_PLANS = {
           { id: 'c-pmbio-3-3', code: 'BIOL 2120', title: 'General Biology I (Foundational: BIOL 1110 > 2120)', credits: 3, prereq: '', reqCodes: [], completed: false },
           { id: 'c-pmbio-3-4', code: 'BIOL 2120L', title: 'General Biology I Laboratory', credits: 1, prereq: 'Take with BIOL 2120', reqCodes: [], completed: false },
           { id: 'c-pmbio-3-5', code: 'CHEM 1251', title: 'General Chemistry I', credits: 3, prereq: 'MATH 1101 or higher', reqCodes: [], completed: false },
-          { id: 'c-pmbio-3-6', code: 'CHEM 1251L', title: 'General Chemistry I Laboratory', credits: 1, prereq: 'Take with CHEM 1251', reqCodes: ['CHEM 1251'], completed: false },
+          { id: 'c-pmbio-3-6', code: 'CHEM 1251L', title: 'General Chemistry I Laboratory', credits: 1, prereq: 'Take with CHEM 1251', reqCodes: [], completed: false },
         ],
       },
       {
@@ -2548,7 +2550,7 @@ const DEGREE_PLANS = {
         courses: [
           { id: 'sa-501', code: 'DTSC 3601', title: 'Predictive Analytics A', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3602', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3602'], completed: false },
           { id: 'sa-502', code: 'DTSC 3602', title: 'Predictive Analytics B', credits: 3, prereq: 'DTSC 2301, 2302, ITSC 2214; Coreq: DTSC 3601', reqCodes: ['DTSC 2301', 'DTSC 2302', 'ITSC 2214'], coreqCodes: ['DTSC 3601'], completed: false },
-          { id: 'sa-503', code: 'SPOA ELEC', title: 'SPOA Elective Course', credits: 3, prereq: 'DTSC 2110 or SPOA 2130', reqCodes: [], isElectiveSlot:'spoaElectives', completed: false },
+          { id: 'sa-503', code: 'SPOA ELEC', title: 'SPOA Elective Course', credits: 3, prereq: '', reqCodes: [], isElectiveSlot:'spoaElectives', completed: false },
           { id: 'sa-504', code: 'ITSC 3160', title: 'Database Design and Implementation', credits: 3, prereq: 'ITSC 1213', reqCodes: ['ITSC 1213'], completed: false },
           { id: 'sa-505', code: 'GEN ED', title: 'Theme Course (General Education)', credits: 3, prereq: '', reqCodes: [], completed: false },
         ],
@@ -2556,7 +2558,7 @@ const DEGREE_PLANS = {
       {
         id: 'sem-6', title: 'Semester Six', activities: SA_CAREER_ACTIVITIES['sem-6'],
         courses: [
-          { id: 'sa-601', code: 'SPOA ELEC', title: 'SPOA Elective Course', credits: 3, prereq: 'DTSC 2110, SPOA 2130, or SPOA 4210', reqCodes: [], isElectiveSlot:'spoaElectives', completed: false },
+          { id: 'sa-601', code: 'SPOA ELEC', title: 'SPOA Elective Course', credits: 3, prereq: '', reqCodes: [], isElectiveSlot:'spoaElectives', completed: false },
           { id: 'sa-602', code: 'GEN ED', title: 'Theme Course (General Education)', credits: 3, prereq: '', reqCodes: [], completed: false },
           { id: 'sa-603', code: 'GEN ED', title: 'Science with lab (General Education)', credits: 4, prereq: '', reqCodes: [], completed: false },
           { id: 'sa-604', code: 'SPOA 3300', title: 'Internship Preparation', credits: 1, prereq: '', reqCodes: [], completed: false },
